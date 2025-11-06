@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechShop - Giỏ Hàng</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff7f0;
+      margin: 0;
+      padding: 0;
+    }
+
+/* Thanh navbar */
+:root {
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --accent-color: #45b7d1;
+    --dark-color: #2c3e50;
+    --light-color: #ecf0f1;
+    --text-color: #2c3e50;
+    --text-light: #7f8c8d;
+    --white: #ffffff;
+    --black: #000000;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --error-color: #e74c3c;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-hover: 0 10px 30px rgba(0,0,0,0.15);
+    --shadow-large: 0 20px 60px rgba(0,0,0,0.1);
+    --border-radius: 12px;
+    --border-radius-small: 8px;
+    --border-radius-large: 20px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s ease;
+    --transition-slow: all 0.5s ease;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+/* Header Styles */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+.header.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-hover);
+}
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+.logo:hover {
+    transform: scale(1.05);
+}
+.logo i {
+    margin-right: 10px;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--primary-color), #ff5252);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+/* Navigation */
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+.nav-link {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 0;
+}
+.nav-link:hover {
+    color: var(--primary-color);
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), #ff5252);
+    transition: var(--transition);
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+/* Dropdown Menu */
+.dropdown {
+    position: relative;
+}
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--white);
+    min-width: 220px;
+    box-shadow: var(--shadow-large);
+    border-radius: var(--border-radius);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: var(--transition);
+    z-index: 1000;
+    border: 1px solid var(--light-color);
+}
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.dropdown-item {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: var(--transition);
+    border-bottom: 1px solid var(--light-color);
+    font-size: 0.9rem;
+}
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+.dropdown-item:hover {
+    background: var(--light-color);
+    color: var(--primary-color);
+    padding-left: 25px;
+}
+.dropdown-item i {
+    margin-right: 8px;
+    width: 16px;
+    color: var(--primary-color);
+}
+.dropdown-divider {
+    height: 1px;
+    background: var(--light-color);
+    margin: 5px 0;
+}
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--light-color);
+    border-radius: 25px;
+    padding: 8px 15px;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+.search-box:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    width: 200px;
+    color: var(--text-color);
+}
+.search-box input::placeholder {
+    color: var(--text-light);
+}
+.search-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 5px;
+    border-radius: 50%;
+}
+.search-btn:hover {
+    color: var(--primary-color);
+    background: rgba(255, 107, 107, 0.1);
+}
+/* Header Icons */
+.header-icons {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+.icon-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 8px;
+    border-radius: var(--border-radius);
+}
+.icon-item:hover {
+    background: var(--light-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+.icon-item i {
+    font-size: 1.3rem;
+    margin-bottom: 2px;
+}
+.icon-text {
+    font-size: 0.75rem;
+    color: #000000;
+    text-decoration: none;
+    font-weight: 500;
+}
+.icon-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--primary-color);
+    color: var(--white);
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+/* User Dropdown */
+.user-icon {
+    position: relative;
+}
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--white);
+    min-width: 220px;
+    box-shadow: var(--shadow-large);
+    border-radius: var(--border-radius);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: var(--transition);
+    z-index: 1000;
+    margin-top: 4px;
+    border: 1px solid var(--light-color);
+}
+.user-icon:hover .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+/* Mobile Menu */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+    padding: 5px;
+}
+.mobile-menu-btn span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-color);
+    transition: var(--transition);
+    border-radius: 2px;
+}
+.mobile-menu-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+.mobile-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+.mobile-menu-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+}
+
+
+    .cart-container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: #ffe1dc;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 85, 0, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff4500;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      background: #fff0e5;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 15px;
+    }
+
+    .item-details h3 {
+      margin: 0;
+      color: #cc3300;
+    }
+
+    .item-details p {
+      margin: 5px 0 0;
+      color: #dd5500;
+    }
+
+    .remove-btn {
+      margin-left: auto;
+      background-color: #ff6347;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background-color: #ff3300;
+    }
+
+    .cart-total {
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    .checkout-btn {
+      background-color: #ff4500;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover {
+      background-color: #cc3300;
+    }
+    .cach {
+        width: 100%;
+        height: 100px;
+    }
+    .trending-item {
+        display: flex;
+        flex-direction: column;
+    }
+    .cart-item h3 {
+        font-size: 20px;
+    }
+    .cart-item p {
+        font-size: 16px;
+       
+    }
+    .item-details div {
+        font-size: 15px;
+    }
+    .TC {
+        font-size: 18px;
+        font-weight: 550;
+        margin-bottom: 15px;
+        color: #ff3300;
+    }
+    /*////////////////////////*/
+.nav-den {
+      position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0,0,0,0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 999; /* nằm dưới menu */
+}
+.nav-den.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+
+
+
+.spdtk {
+    background-color: #ffffff;
+    padding: 100px;
+    position: absolute;
+    margin-top: 305px;
+    border-radius: 5px;
+}
+
+
+/* Search Enhancement Styles */
+.search-container {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-results-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1001;
+    display: none;
+    margin-top: 5px;
+}
+
+.search-results-container.show {
+    display: block;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--light-color);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.search-result-item:hover {
+    background: var(--light-color);
+}
+
+.search-result-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 12px;
+}
+
+.search-result-info h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.search-result-info p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.search-result-price {
+    margin-left: auto;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.search-loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+.search-loading.show {
+    display: block;
+}
+
+.spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--light-color);
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+.no-results {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Hide old search placeholder */
+.spdtk {
+    display: none;
+}
+
+
+ #search-container-2 {
+    display: none;
+ }
+
+@media (max-width: 768px) {
+    /* Header container */
+    .header .container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 15px;
+        gap: 0.5rem;
+    }
+
+    /* Logo luôn đứng đầu */
+    .logo span {
+        order: 1;
+        font-size: 1.8rem;
+        flex: 0 0 auto;
+    }
+  
+    .logo i {
+        font-size: 1.7rem;
+    }
+
+    /* Nhóm biểu tượng: giỏ hàng + tài khoản + menu */
+    .header-icons {
+        order: 2;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-right: auto !important;
+        justify-content: flex-start;
+    }
+
+    .icon-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 6px;
+    }
+
+    .icon-item i {
+        font-size: 1.1rem;
+    }
+
+    .icon-text {
+        font-size: 0.7rem;
+    }
+
+    /* Icon menu nằm cuối cùng cùng hàng */
+    .mobile-menu-btn {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        margin-left: auto; /* đẩy sang phải */
+    }
+
+    /* Ô tìm kiếm xuống dòng riêng */
+    #search-container-1 {
+        display: none;
+    }
+    #search-container-2 {
+        display: block;
+        order: 3;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .search-box {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        background: var(--light-color);
+        border-radius: 25px;
+        padding: 10px 15px;
+    }
+
+    .search-box input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 15px;
+        padding: 8px 10px;
+    }
+
+    .search-btn {
+        background: none;
+        border: none;
+        padding: 8px;
+        color: var(--text-light);
+        font-size: 1rem;
+    }
+
+    /* Dropdown kết quả tìm kiếm */
+    .search-results-container {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        border-radius: 10px;
+        margin-top: 8px;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .search-result-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        text-decoration: none;
+        color: var(--text-color);
+    }
+
+    .search-result-image {
+        width: 45px;
+        height: 45px;
+        border-radius: 8px;
+        margin-right: 10px;
+    }
+
+    .search-result-info h4 {
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .search-result-info p {
+        font-size: 11px;
+    }
+
+    .search-result-price {
+        font-size: 13px;
+        margin-left: auto;
+    }
+
+    /* Ẩn menu chính mặc định trên mobile */
+    .nav-list {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+    }
+
+    .nav-list.active {
+        display: flex;
+    }
+
+    /* Container nội dung */
+    .main-content {
+        margin-top: 120px;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+    .search-container {
+        max-width: 400px;
+        margin: 10px auto 0 auto;
+    }
+}
+.item-details div {
+    color: #cc3300;
+    font-weight: 600;
+    font-size: 17px;
+}
+.item-details p {
+    font-weight: 560;
+    font-size: 16px;
+}
+.user-icon {
+  position: relative;
+  z-index: 2000; /* cao hơn phần tìm kiếm */
+}
+
+.user-dropdown {
+  position: absolute;
+  z-index: 3000; /* đè lên phần tìm kiếm */
+}
+  </style>
+</head>
+<body>
+<div class="cach"></div>
+<!--Header-->
+<header class="header">
+<div class="container">
+<a class="logo" href="TRANGCHU.html">
+<i class="fas fa-shoe-prints"></i>
+<span>TechShop</span>
+</a>
+<nav class="nav">
+<ul class="nav-list" id="navList">
+<li><a href="TRANGCHU.html" class="nav-link">Trang chủ</a></li>
+<li class="dropdown">
+<a href="SANPHAM.html" class="nav-link">Sản phẩm <i class="fas fa-chevron-down"></i></a>
+
+</li>
+<li><a href="TRANGCHU.html" class="nav-link">Giới thiệu</a></li>
+<li><a href="TRANGCHU.html" class="nav-link">Liên hệ</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+
+
+<div class="search-container" id="search-container-1">
+    <div class="search-box">
+        <input type="text" placeholder="Tìm kiếm sản phẩm..." id="searchInput">
+        <button class="search-btn" id="searchBtn">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+    <div class="search-results-container" id="searchDropdown">
+        <div class="search-loading" id="searchLoading">
+            <div class="spinner"></div>
+            <p>Đang tìm kiếm...</p>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="header-icons">
+
+<div class="icon-item cart-icon" id="cartIcon">
+<i class="fas fa-shopping-cart"></i>
+
+<span class="icon-text">Giỏ hàng</span>
+</div>
+<div class="icon-item user-icon" id="userIcon">
+<i class="fas fa-user"></i>
+<a class="icon-text" id="TAIKHOAN" href="TAIKHOAN.html">Tài khoản</a>
+ <div class="user-dropdown" id="userDropdown">
+                            <a href="TAIKHOAN.html" class="dropdown-item" id="loginBtn">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Đăng nhập
+                            </a>
+                            <a href="#" class="dropdown-item" id="registerBtn" onclick="logout()">
+                                <i class="fas fa-user-plus"></i>
+                                Đăng xuất
+                            </a>
+                    </div>
+</div>
+<div class="mobile-menu-btn" id="mobileMenuBtn">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+</div>
+
+
+<div class="search-container" id="search-container-2">
+    <div class="search-box">
+        <input type="text" placeholder="Tìm kiếm sản phẩm..." id="searchInput2">
+        <button class="search-btn" id="searchBtn2">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+    <div class="search-results-container" id="searchDropdown2">
+      <div class="search-loading" id="searchLoading2">
+            <div class="spinner"></div>
+            <p>Đang tìm kiếm...</p>
+        </div>
+    </div>  
+</div>
+
+
+
+</header>
+<div class="nav-den" id="nen-den"></div>
+
+   <div class="cart-container">
+    <h1 >Giỏ Hàng của Bạn</h1>
+    <div id="sanpham_giohang"></div>
+    
+    <div class="cart-total">
+      <div class="TC">Tổng Cổng: </div>
+      <button class="checkout-btn">Thanh Toán</button>
+    </div>
+  </div>
+  <script src="DULIEUSP.js"></script>
+  <script type="module" src="TAIKHOANv2.js"></script>
+  <script type="module" src="GIOHANGv2.js"></script>
+  <script type="module" src="TRANGCHITIET.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn")
+  const navList = document.getElementById("navList")
+  const navLinks = document.querySelectorAll(".nav-link, .dropdown-item")
+  const nenDen = document.getElementById("nen-den")
+
+  // Toggle menu
+  mobileMenuBtn.addEventListener("click", () => {
+    navList.classList.toggle("active")
+    mobileMenuBtn.classList.toggle("active")
+    nenDen.classList.toggle("active")  // bật/tắt nền đen
+  })
+
+  // Khi chọn link => đóng menu + tắt nền
+  navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      navList.classList.remove("active")
+      mobileMenuBtn.classList.remove("active")
+      nenDen.classList.remove("active")
+    })
+  })
+
+  // Khi click nền đen => đóng menu
+  nenDen.addEventListener("click", () => {
+    navList.classList.remove("active")
+    mobileMenuBtn.classList.remove("active")
+    nenDen.classList.remove("active")
+  })
+})
+
+
+
+
+
+////////////////
+
+
+const searchInput2 = document.getElementById('searchInput2');
+if (searchInput2) {
+    let timeout2;
+    searchInput2.addEventListener('input', function() {
+        clearTimeout(timeout2);
+        const term = this.value;
+        const dropdown = document.getElementById('searchDropdown2');
+        
+        if (!term.trim()) {
+            dropdown.classList.remove('show');
+            return;
+        }
+        
+        timeout2 = setTimeout(() => {
+            performEnhancedSearch(term);
+            // Copy kết quả sang dropdown2
+            const dropdown1 = document.getElementById('searchDropdown');
+            dropdown.innerHTML = dropdown1.innerHTML;
+            dropdown.classList.add('show');
+        }, 300);
+    });
+}
+
+  </script>
+  
+  <script src="SEARCH.js"></script>
+  <script src="TIMKIEM.js"></script>
+  
+</body>
+</html>
